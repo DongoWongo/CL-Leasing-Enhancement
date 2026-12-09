@@ -1,9 +1,13 @@
 Commands to run:
 
-npm ci (install libraries)
+# Install libraries
+npm ci
 
-Set-Content .env.local "VITE_DATAVERSE_URL=https://ascentdev.crm5.dynamics.com" (Point local VITE preview to dev environment)
+# Point local VITE preview to dev environment
+Set-Content .env.local "VITE_DATAVERSE_URL=https://ascentdev.crm5.dynamics.com"
 
-az login --allow-no-subscriptions (Sign in with CapitaLand Account. DEV server will ask Azure CLI for token to request queries. Only needed for testing. Live CRM has CRM user sign in credentials already)
+# Sign in with CapitaLand account
+az login --allow-no-subscriptions (DEV server will ask Azure CLI for token to request queries. Only needed for testing. Live CRM has user sign in credentials already)
 
+# Run local preview
 npm run dev (Runs local app preview at //localhost:5173)
