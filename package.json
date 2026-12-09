@@ -1,0 +1,31 @@
+{
+  "name": "tenant-summary-page",
+  "version": "1.0.0",
+  "description": "Tenant Summary page (Dataverse HTML web resource)",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc && vite build",
+    "preview": "vite preview"
+  },
+  "license": "UNLICENSED",
+  "dependencies": {
+    "@fluentui/react-components": "^9.74.9",
+    "@fluentui/react-icons": "^2.0.343",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "write-excel-file": "^2.3.10"
+  },
+  "devDependencies": {
+    "@types/react": "^18.3.12",
+    "@types/react-dom": "^18.3.1",
+    "@vitejs/plugin-react": "^5.0.4",
+    "typescript": "^5.6.3",
+    "vite": "^7.3.7",
+    "vite-plugin-singlefile": "^2.3.0"
+  },
+  "private": true,
+  "type": "module",
+  "allowScripts": {
+    "esbuild@0.28.2": true
+  }
+}
