@@ -1,4 +1,4 @@
-import writeXlsxFile from 'write-excel-file';
+import writeXlsxFile, { type SheetData } from 'write-excel-file/universal';
 import { LeaseRow } from './data/types';
 
 export interface ExportColumn {
@@ -52,13 +52,13 @@ export function leaseTable(title: string, rows: LeaseRow[], filters: string): Ex
 
 /** Builds the workbook: sheet 1 is the table as shown, sheet 2 records what was exported. */
 export async function buildWorkbook(table: ExportTable, info: ExportInfo): Promise<Blob> {
-  const data = [
+  const data: SheetData = [
     table.columns.map((c) => ({ value: c.label, ...HEADER })),
     ...table.rows.map((row) =>
       row.map((v, i) => (typeof v === 'number' ? { value: v, type: Number } : { value: v, ...(table.columns[i]?.wrap ? { wrap: true } : {}) })),
     ),
   ];
-  const details = [
+  const details: SheetData = [
     [{ value: 'Item', ...HEADER }, { value: 'Value', ...HEADER }],
     [{ value: 'View' }, { value: table.title }],
     [{ value: 'Filters' }, { value: table.filters || 'None' }],
@@ -68,13 +68,10 @@ export async function buildWorkbook(table: ExportTable, info: ExportInfo): Promi
     [{ value: 'Exported on' }, { value: new Date().toLocaleString('en-SG') }],
     [{ value: 'Source' }, { value: 'CRM Tenant Summary (non-confidential lease data)' }],
   ];
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  const blob = await (writeXlsxFile as any)([data, details], {
-    sheets: ['Tenant Summary', 'Export details'],
-    columns: [table.columns.map((c) => ({ width: c.width })), [{ width: 18 }, { width: 60 }]],
-    stickyRowsCount: 1,
-  });
-  return blob as Blob;
+  return writeXlsxFile([
+    { data, sheet: 'Tenant Summary', columns: table.columns.map((c) => ({ width: c.width })), stickyRowsCount: 1 },
+    { data: details, sheet: 'Export details', columns: [{ width: 18 }, { width: 60 }], stickyRowsCount: 1 },
+  ]).toBlob();
 }
 
 export function downloadBlob(blob: Blob, fileName: string) {
